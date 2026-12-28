@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean, zero-dependency daily task tracker built with HTML, CSS, and vanilla JavaScript." />
+  <meta name="color-scheme" content="light dark" />
+  <title>Daily Task Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow" id="today-date"></p>
+        <h1>Daily Task Tracker</h1>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn"
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        title="Switch light/dark theme"
+      >
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="card progress-card" aria-label="Task progress">
+        <div class="progress-header">
+          <span class="progress-label">Today's Progress</span>
+          <span class="progress-stats" id="progress-text">0 of 0 completed</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="progress-text"
+          id="progress-bar"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="card composer-card" aria-label="Add a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="input-group">
+            <label for="task-input" class="sr-only">Task description</label>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="What needs to get done? (Press / to focus)"
+              maxlength="140"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="composer-controls">
+            <label for="priority-select" class="sr-only">Priority</label>
+            <select id="priority-select" name="priority" aria-label="Task priority">
+              <option value="low">Low priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="high">High priority</option>
+            </select>
+
+            <button type="submit" class="btn-primary">Add Task</button>
+          </div>
+        </form>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </section>
+
+      <section class="card list-card" aria-label="Task list">
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              All <span class="badge" id="count-all">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+              Active <span class="badge" id="count-active">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+              Completed <span class="badge" id="count-completed">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <label for="search-input" class="sr-only">Search tasks</label>
+            <input
+              id="search-input"
+              type="search"
+              class="search-input"
+              placeholder="Search tasks..."
+              autocomplete="off"
+            />
+            <button type="button" id="clear-completed-btn" class="btn-ghost" hidden>
+              Clear completed
+            </button>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title" id="empty-title">No tasks yet</p>
+          <p class="empty-subtitle" id="empty-subtitle">Add your first task above to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Saved automatically in your browser · Built with vanilla HTML, CSS &amp; JS</p>
+    </footer>
+  </div>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-content">
+      <h2 id="dialog-title">Clear completed tasks?</h2>
+      <p id="dialog-message">This will permanently remove all completed tasks from your list.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn-ghost">Cancel</button>
+        <button type="submit" value="confirm" class="btn-danger">Clear completed</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="sr-only" id="live-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
